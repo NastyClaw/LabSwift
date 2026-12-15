@@ -4,7 +4,7 @@
 Fast, zero-internet LAN file transfer built specifically for computer labs and classrooms.
 Stop walking around the room with USB flash drives or waiting on slow cloud uploads. LabSwift lets an instructor push assignments, installers, or datasets to 50+ student PCs simultaneously over your local router (WiFi or Ethernet) with zero internet connection.
 
-p align="center">
+<p align="center">
   <img src="images/demo.png" alt="App interface demo" width="600">
 </p>
 
