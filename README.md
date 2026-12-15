@@ -1,90 +1,79 @@
-# LabSwift — LAN File Transfer System
 
-Fast, offline LAN file transfer for computer labs. Works over WiFi or Ethernet on the same router. No internet required.
+⚡ LabSwift
 
-## Features
+Fast, zero-internet LAN file transfer built specifically for computer labs and classrooms.
+Stop walking around the room with USB flash drives or waiting on slow cloud uploads. LabSwift lets an instructor push assignments, installers, or datasets to 50+ student PCs simultaneously over your local router (WiFi or Ethernet) with zero internet connection.
 
-- **Admin + Client roles** — set up once with a password, no repeated auth
-- **Send to any/all PCs** on the LAN, or target by row/seat
-- **File browser** — pick files from anywhere (C:\, D:\, USB, etc.)
-- **Auto-discovery** — PCs appear instantly when connected
-- **Rename & organize** computers by row and seat
-- **Real-time progress** with green/red status per transfer
-- **System notifications** when files arrive (works on locked screen)
-- **Resume support** — reconnects and retries automatically
-- **Zero internet use** — completely offline over LAN
+p align="center">
+  <img src="images/demo.png" alt="App interface demo" width="600">
+</p>
 
-## Quick Start
 
-### Install (development)
+✨ Why LabSwift?
 
-```bash
+• 🔌 100% Offline: Works strictly over your local router/switch. Zero bandwidth wasted, zero external servers.
+• 🔍 Zero-Config Auto-Discovery: Student PCs appear on the instructor's dashboard the second they boot up (powered by mDNS/Bonjour).
+• 🪑 Classroom Layout Mapping: Rename PCs and organize them by Row & Seat so you can send files to a single student, a specific row, or the entire room.
+• 🔒 Set-It-and-Forget-It Security: Configure a lab password once during setup. Only the authenticated Admin PC can push files to student machines.
+• 🔔 Lock-Screen Notifications: Student clients run silently in the background and trigger Windows notifications even when the screen is locked.
+• 🔄 Auto-Resume & Retry: If a student's WiFi flickers mid-transfer, LabSwift automatically reconnects and finishes the job.
+
+🖥️ How It Works (Admin vs. Client)
+
+LabSwift uses a single installer that lets you choose the machine's role during first-time setup:
+
+Role	Who uses it?	What it does
+Admin (1 per lab)	Instructor / Lab Tech	Discovers online PCs, organizes rows/seats, browses local/USB drives, and pushes files with real-time green/red delivery tracking.
+Client (Student PCs)	Every workstation	Pairs with the Admin password once, runs silently in the background, and saves incoming files directly to a chosen folder.
+
+
+🚀 Quick Start
+
+
+1. For Lab Admins (Pre-built Installer)
+
+(Link to your GitHub Releases page here once you upload your .exe)
+1. Download LabSwift-Setup-1.0.0.exe from the Releases tab.
+2. Run the installer on the instructor PC and select Admin during setup.
+3. Run the same installer on student PCs, select Client, and enter your Admin password.
+
+2. For Developers (Run from Source)
+
+Prerequisites: Node.js, pnpm, and Windows.
+bash
+# Clone the repository
+git clone https://github.com
+cd labswift
+
+# Install dependencies
 pnpm install
+
+# Start in development mode
 pnpm --filter @workspace/labswift run dev
-```
+Use code with caution.
 
-### Build for Windows
+📦 Building the Windows Installer
 
-```bash
-# 1. Build everything
+To package LabSwift into a standalone .exe installer with auto-start and desktop shortcut options:
+1. Install Inno Setup 6 (note: Inno Setup 7 is also available, though your current script targets Inno Setup 6).
+2. Place your application icon at assets/icon.ico.
+3. Build the Electron binary:cmd
 build\build.bat
-
-# 2. Create installer (requires Inno Setup 6)
+Use code with caution.
+4. Compile the Windows installer:cmd
 build\installer.bat
-```
+Use code with caution.
+Your finished installer (LabSwift-Setup-1.0.0.exe) will appear in the release\ folder.
 
-## Structure
+🗂️ Project Architecture
 
-```
-src/
-  main/         # Electron main process (Node.js)
-    main.ts     # App entry, IPC handlers
-    store.ts    # Persistent config (electron-store)
-    discovery.ts # mDNS peer discovery (bonjour)
-    server.ts   # Express file receive server
-    transfers.ts # Transfer manager
-    preload.ts  # Context bridge API
-  renderer/     # React + Vite frontend
-    src/
-      pages/
-        Setup.tsx      # First-run wizard
-        AdminApp.tsx   # Admin console
-        ClientApp.tsx  # Client receiver
-      components/
-        TitleBar.tsx   # Custom window controls
-        TransferRow.tsx # Transfer list item
-installer/
-  LabSwift.iss  # Inno Setup script
-build/
-  build.bat     # Build script
-  installer.bat # Create .exe installer
-assets/
-  icon.ico      # Place your icon here
-```
+Show Code
+Download diagram SVG
 
-## Admin vs Client
+🤝 Contributing
 
-**Admin** (one per lab):
-- Sees all online client PCs
-- Rename computers, assign rows/seats
-- Select files and send to one, many, or all PCs
-- Password protected — only this admin can push files
+Contributions, bug reports, and feature requests are welcome! Feel free to open an Issue or submit a Pull Request.
 
-**Client** (every student PC):
-- Enter the admin's password once during setup
-- Runs in background, receives files automatically
-- Notifications appear even on locked screen
-- Choose where files are saved
+📄 License
 
-## Building the Installer
-
-1. Install [Inno Setup 6](https://jrsoftware.org/isdl.php)
-2. Place your `icon.ico` in the `assets/` folder
-3. Run `build\build.bat` (builds the app with electron-builder)
-4. Run `build\installer.bat` (creates `LabSwift-Setup-1.0.0.exe` in `release\`)
-
-The installer:
-- Lets user choose install location
-- Optional: run at Windows startup
-- Optional: desktop shortcut
-- One-click uninstall
+Distributed under the MIT License. See LICENSE for more information.
